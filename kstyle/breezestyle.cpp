@@ -4780,12 +4780,14 @@ bool Style::drawIndicatorButtonDropDownPrimitive(const QStyleOption *option, QPa
     stateProperties["flat"] = flat;
     stateProperties["hasNeutralHighlight"] = hasNeutralHighlight;
 
+    // The frame renderer can leave the pen untouched for an inactive flat button.
+    painter->setPen(Qt::NoPen);
     _helper->renderButtonFrame(painter, baseRect, option->palette, stateProperties, focusAnimation, hoverAnimation);
 
     QRectF frameRect = _helper->strokedRect(_helper->shadowedRect(baseRect));
 
     // also render separator
-    if (!flat || activeFocus || hovered || down || checked || hoverAnimation != AnimationData::OpacityInvalid) {
+    if (painter->pen().style() != Qt::NoPen) {
         painter->setBrush(Qt::NoBrush);
         if (option->direction == Qt::RightToLeft) {
             QRectF separatorRect = frameRect.adjusted(0, 0, -Metrics::Frame_FrameRadius - PenWidth::Shadow, 0);
