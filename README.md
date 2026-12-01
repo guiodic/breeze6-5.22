@@ -1,5 +1,7 @@
 # Breeze 5.22 for Plasma 6
 
+![Breeze 5.22](Screenshot_2026-12-01_08.16.38.png)
+
 The Breeze 5.22.5 palettes and compiled cursors are taken from KDE's
 [v5.22.5 release](https://github.com/KDE/breeze/tree/v5.22.5). The Qt Widgets
 style and KWin decoration use current Qt and KDecoration3 APIs with the
