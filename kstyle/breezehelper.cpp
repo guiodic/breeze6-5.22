@@ -768,7 +768,7 @@ void Helper::renderToolBoxFrame(QPainter *painter, const QRectF &rect, int tabWi
 }
 
 //______________________________________________________________________________
-void Helper::renderTabWidgetFrame(QPainter *painter, const QRectF &rect, const QColor &color, const QColor &outline, Corners corners) const
+void Helper::renderTabWidgetFrame(QPainter *painter, const QRectF &rect, const QColor &color, const QColor &outline, Corners corners, const QRect &outlineGap) const
 {
     painter->setRenderHint(QPainter::Antialiasing);
 
@@ -794,7 +794,16 @@ void Helper::renderTabWidgetFrame(QPainter *painter, const QRectF &rect, const Q
 
     // render
     QPainterPath path(roundedPath(frameRect, corners, radius));
-    painter->drawPath(path);
+    if (outlineGap.isEmpty() || !outline.isValid()) {
+        painter->drawPath(path);
+        return;
+    }
+
+    painter->fillPath(path, painter->brush());
+    painter->save();
+    painter->setClipRegion(QRegion(rect.toAlignedRect()).subtracted(outlineGap), Qt::IntersectClip);
+    painter->strokePath(path, painter->pen());
+    painter->restore();
 }
 
 //______________________________________________________________________________

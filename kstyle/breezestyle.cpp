@@ -4088,6 +4088,8 @@ bool Style::drawFrameTabWidgetPrimitive(const QStyleOption *option, QPainter *pa
     const auto outline(_helper->frameOutlineColor(palette));
 
     Corners corners = AllCorners;
+    QRect outlineGap;
+    const QRect selectedTab = tabOption->selectedTabRect.intersected(tabBarRect).adjusted(1, 1, -1, -1);
 
     // adjust corners to deal with oversized tabbars
     switch (tabOption->shape) {
@@ -4095,6 +4097,8 @@ bool Style::drawFrameTabWidgetPrimitive(const QStyleOption *option, QPainter *pa
     case QTabBar::TriangularNorth:
         if (isQtQuickControl) {
             rect.adjust(-1, -1, 1, 0);
+        } else {
+            outlineGap = QRect(selectedTab.left(), rect.top(), selectedTab.width(), 3);
         }
         if (tabBarSize.width() >= rect.width() - 2 * Metrics::Frame_FrameRadius) {
             corners &= ~CornersTop;
@@ -4111,6 +4115,8 @@ bool Style::drawFrameTabWidgetPrimitive(const QStyleOption *option, QPainter *pa
     case QTabBar::TriangularSouth:
         if (isQtQuickControl) {
             rect.adjust(-1, 0, 1, 1);
+        } else {
+            outlineGap = QRect(selectedTab.left(), rect.bottom() - 2, selectedTab.width(), 3);
         }
         if (tabBarSize.width() >= rect.width() - 2 * Metrics::Frame_FrameRadius) {
             corners &= ~CornersBottom;
@@ -4127,6 +4133,8 @@ bool Style::drawFrameTabWidgetPrimitive(const QStyleOption *option, QPainter *pa
     case QTabBar::TriangularWest:
         if (isQtQuickControl) {
             rect.adjust(-1, 0, 0, 0);
+        } else {
+            outlineGap = QRect(rect.left(), selectedTab.top(), 3, selectedTab.height());
         }
         if (tabBarSize.height() >= rect.height() - 2 * Metrics::Frame_FrameRadius) {
             corners &= ~CornersLeft;
@@ -4143,6 +4151,8 @@ bool Style::drawFrameTabWidgetPrimitive(const QStyleOption *option, QPainter *pa
     case QTabBar::TriangularEast:
         if (isQtQuickControl) {
             rect.adjust(0, 0, 1, 0);
+        } else {
+            outlineGap = QRect(rect.right() - 2, selectedTab.top(), 3, selectedTab.height());
         }
         if (tabBarSize.height() >= rect.height() - 2 * Metrics::Frame_FrameRadius) {
             corners &= ~CornersRight;
@@ -4159,7 +4169,7 @@ bool Style::drawFrameTabWidgetPrimitive(const QStyleOption *option, QPainter *pa
         break;
     }
 
-    _helper->renderTabWidgetFrame(painter, rect, background, outline, corners);
+    _helper->renderTabWidgetFrame(painter, rect, background, outline, corners, outlineGap);
 
     return true;
 }
