@@ -658,6 +658,7 @@ void Helper::renderButtonFrame(QPainter *painter,
     const bool roundButton = stateProperties.value("roundButton");
     const QColor focus = focusColor(palette);
     const QColor hover = hoverColor(palette);
+    const QColor hoverOutline = palette.color(QPalette::Highlight);
     const QColor text = palette.color(QPalette::ButtonText);
 
     QRectF frame = rect.adjusted(1, 1, -1, -1);
@@ -667,11 +668,11 @@ void Helper::renderButtonFrame(QPainter *painter,
     if (flat) {
         QColor color;
         if (hovered || focused) {
-            color = hovered ? hover : focus;
+            color = hovered ? (sunken ? hover : hoverOutline) : focus;
         } else if (sunken) {
             color = alphaColor(palette.color(QPalette::WindowText), 0.2);
         } else if (enabled && hoverAnimation > 0) {
-            color = alphaColor(hover, hoverAnimation);
+            color = alphaColor(hoverOutline, hoverAnimation);
         } else if (enabled && focusAnimation > 0) {
             color = alphaColor(focus, focusAnimation);
         }
@@ -692,16 +693,16 @@ void Helper::renderButtonFrame(QPainter *painter,
     QColor outline = KColorUtils::mix(button, text, 0.3);
     if (focused) {
         background = hovered ? hover : focus;
-        outline = KColorUtils::mix(background, text, 0.15);
+        outline = KColorUtils::mix(hovered ? hoverOutline : focus, text, 0.15);
     } else {
         if (enabled && focusAnimation > 0) {
             background = KColorUtils::mix(background, focus, focusAnimation);
             outline = KColorUtils::mix(outline, KColorUtils::mix(focus, text, 0.15), focusAnimation);
         }
         if (hovered) {
-            outline = hover;
+            outline = hoverOutline;
         } else if (enabled && hoverAnimation > 0) {
-            outline = KColorUtils::mix(outline, hover, hoverAnimation);
+            outline = KColorUtils::mix(outline, hoverOutline, hoverAnimation);
         }
     }
     if (stateProperties.value("hasNeutralHighlight")) {
