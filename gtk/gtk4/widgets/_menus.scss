@@ -319,13 +319,13 @@ popover.menu.background {
   > arrow,
   > contents {
     background-color: gtk("@theme_bg_color");
-    border: 1px solid gtk("@borders");
+    border: none;
   }
 
   > contents {
     margin: 0;
-    padding: 6px 0;
-    border-radius: $r * 2;
+    padding: 0;
+    border-radius: 0;
     box-shadow: 0 0 8px rgba(0, 0, 0, 0.25), 0 1px 4px rgba(0, 0, 0, 0.15);
   }
 
