@@ -30,6 +30,7 @@ function(build_gtk_theme name palette)
     add_custom_target(${name}-gtk ALL DEPENDS ${outputs})
     install(DIRECTORY "${output}/" DESTINATION "${KDE_INSTALL_DATADIR}/themes/${name}"
         PATTERN "_global.scss" EXCLUDE)
+    install(FILES gtk4/settings.ini DESTINATION "${KDE_INSTALL_DATADIR}/themes/${name}/gtk-4.0")
 endfunction()
 
 build_gtk_theme(Breeze-5.22 "${light_palette}")

@@ -204,15 +204,13 @@ modelbutton.flat,
   @extend %undecorated_button;
   color: gtk("@theme_fg_color");
   // GTK selects the first item on open, even when the pointer is outside the menu.
-  &:hover,
-  &:selected:focus-visible {
+  &:hover:not(:backdrop),
+  &:selected:focus-visible:not(:backdrop) {
     background-color: gtk("@theme_button_decoration_focus");
     color: gtk("@theme_button_foreground_active");
     @include accent-icon-colors;
   }
-  &:backdrop,
-  &:backdrop:hover {
-    @extend %undecorated_button;
+  &:backdrop {
     color: gtk("@theme_unfocused_fg_color");
   }
   // FIXME: remove the following when the checks/radios rewrite lands
