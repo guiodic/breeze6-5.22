@@ -260,7 +260,7 @@ class Assets(object):
         self.cr.set_line_width(1.0)
         self.cr.stroke()
 
-    def tab(self, color, width, height, x, y, radius, alpha=1.0):
+    def tab(self, color, width, height, x, y, radius, alpha=1.0, accent=None):
         self.cr.move_to(width + x, y)
         self.cr.line_to(width + x, height - radius + y)
         self.cr.arc(width - radius + x, height - radius + y, radius, 0, pi/2)
@@ -272,7 +272,16 @@ class Assets(object):
             self.cr.set_operator(cairo.OPERATOR_CLEAR)
         else:
             self.cr.set_source_rgba(color[0], color[1], color[2], alpha)
-        self.cr.fill()
+        if accent is None:
+            self.cr.fill()
+        else:
+            self.cr.fill_preserve()
+            self.cr.save()
+            self.cr.clip()
+            self.cr.rectangle(x, y + height - 2, width, 2)
+            self.cr.set_source_rgb(*accent)
+            self.cr.fill()
+            self.cr.restore()
 
     def spinbutton(self, color, width, height, x, y, radius, alpha=1.0):
         self.cr.move_to(width + x, y)
@@ -439,7 +448,7 @@ def scale_trough(color):
     trough_h.save('scale-trough-vertical.png')
 
 
-def tabs(color1, color2, state):
+def tabs(color1, color2, state, accent=None):
     if state == '-inactive':
         alpha = 0.2
     else:
@@ -449,7 +458,7 @@ def tabs(color1, color2, state):
         tab = Assets(20, 20, rotation=i)
         tab.tab(color1, 20, 20, 0, 0, 3, alpha)
         if state == '-active':
-            tab.tab(color2, 18, 19, 1, 0, 2)
+            tab.tab(color2, 18, 19, 1, 0, 2, accent=accent)
         tab.save('tab' + direction[i] + state + '.png')
 
 
@@ -776,7 +785,7 @@ scale_slider(window_bg.rgb, border_color.rgb,
              '-insensitive', border_color.insensitive_alpha)
 scale_trough(window_fg.rgb)
 
-tabs(border_color.rgb, window_bg.rgb, '-active')
+tabs(border_color.rgb, window_bg.rgb, '-active', selection_bg.rgb)
 tabs(window_fg.rgb, window_bg.rgb, '-inactive')
 
 arrows(button_fg.rgb, '')

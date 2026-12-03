@@ -73,6 +73,8 @@ notebook {
               border-color: gtk("@borders");
               border-#{$_border}-color: gtk("@theme_bg_color");
               background-color: gtk("@theme_bg_color");
+              background-origin: padding-box;
+              background-image: linear-gradient(to #{$_border}, gtk("@theme_selected_bg_color") 2px, transparent 2px);
               &:backdrop {
                 border-color: gtk("@unfocused_borders");
                 border-#{$_border}-color: gtk("@theme_unfocused_bg_color");
@@ -110,12 +112,7 @@ notebook {
                   inset $_shadow1 gtk("@theme_bg_color");
               }
               &:checked {
-                box-shadow: inset
-                    0px -3px
-                    0px
-                    0px
-                    gtk("@theme_selected_bg_color"),
-                  inset $_shadow1 gtk("@theme_bg_color");
+                box-shadow: inset $_shadow1 gtk("@theme_bg_color");
                 &:backdrop {
                   background-color: gtk("@theme_unfocused_bg_color");
                   border-color: transparent;
