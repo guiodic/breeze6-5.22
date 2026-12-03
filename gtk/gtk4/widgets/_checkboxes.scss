@@ -53,6 +53,26 @@ check, radio {
     }
   }
 
+  &:backdrop {
+    color: gtk("@unfocused_borders");
+    background-color: gtk("@theme_button_background_backdrop");
+
+    &:checked,
+    &:indeterminate {
+      color: gtk("@theme_unfocused_selected_bg_color");
+    }
+
+    &:disabled {
+      color: gtk("@unfocused_insensitive_borders_breeze");
+      background-color: gtk("@theme_button_background_backdrop_insensitive");
+
+      &:checked,
+      &:indeterminate {
+        color: gtk("@insensitive_unfocused_selected_bg_color_breeze");
+      }
+    }
+  }
+
   menu menuitem & {
     margin: 0;
     box-shadow: none;
