@@ -203,12 +203,9 @@ modelbutton.flat,
 
   @extend %undecorated_button;
   color: gtk("@theme_fg_color");
-  &:hover {
-    background-color: gtk("@theme_button_decoration_focus");
-    color: gtk("@theme_button_foreground_active");
-    @include accent-icon-colors;
-  }
-  &:selected {
+  // GTK selects the first item on open, even when the pointer is outside the menu.
+  &:hover,
+  &:selected:focus-visible {
     background-color: gtk("@theme_button_decoration_focus");
     color: gtk("@theme_button_foreground_active");
     @include accent-icon-colors;
