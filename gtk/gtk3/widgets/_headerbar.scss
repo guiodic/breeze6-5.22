@@ -53,9 +53,9 @@ headerbar {
     }
     &:active,
     &:checked {
-      @include button(active);
-      &:hover {
-        @include button(active-hover);
+      @include classic-pressed-button(gtk("@theme_titlebar_background"), gtk("@theme_titlebar_foreground"));
+      &:hover:not(:disabled) {
+        border-color: gtk("@theme_button_decoration_hover");
       }
       &:backdrop {
         background-image: none;
