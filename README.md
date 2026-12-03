@@ -42,18 +42,29 @@ Style**.
 
 ## Qt Quick Controls
 
-For Qt 6 applications, select **Breeze 5.22** in **Application Style** and
-start the application with `QT_QUICK_CONTROLS_STYLE=org.kde.breeze522`.
-For example, run `QT_QUICK_CONTROLS_STYLE=org.kde.breeze522 systemsettings`
-after closing any running System Settings instance.
+To use Breeze-5.22 in Qt 6 apps built with Qt Quick Controls, select both the
+QML module and the Qt Widgets style plugin. Set `QT_QUICK_CONTROLS_STYLE=org.kde.breeze522`
+to select the QML controls and `QT_STYLE_OVERRIDE=Breeze-5.22` to select
+the style plugin that recolors monochrome icons in highlighted menu items.
 
-To make this permanent, add
+For example, close any running instance of System Settings and launch it
+with both settings.
 
+```sh
+QT_STYLE_OVERRIDE=Breeze-5.22 \
+QT_QUICK_CONTROLS_STYLE=org.kde.breeze522 \
+systemsettings
 ```
-export QT_QUICK_CONTROLS_STYLE=org.kde.breeze522 systemsettings
-```
 
-to a executable .sh file in an appropriate path (i.e. `~/.config/plasma-workspace/env`).
+In Plasma, selecting **Breeze-5.22** under **Application Style** also
+selects the Qt Widgets plugin. To make both settings apply to the Plasma
+session, add these exports to an executable `.sh` file in
+`~/.config/plasma-workspace/env/`, then log out and back in.
+
+```sh
+export QT_STYLE_OVERRIDE=Breeze-5.22
+export QT_QUICK_CONTROLS_STYLE=org.kde.breeze522
+```
 
 
 ## GTK applications
