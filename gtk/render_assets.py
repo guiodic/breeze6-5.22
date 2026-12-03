@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 import cairo
 import colorsys
+from configparser import ConfigParser
 from math import pi
 import os
 import errno
@@ -690,6 +691,33 @@ def html(color):
                               int(color[2]*255))
 
 
+def window_shadow(color, contrast):
+    # Match the KDE Window palette's ShadowShade in gamma-corrected HCY.
+    weights = (0.2126, 0.7152, 0.0722)
+    linear = tuple(channel ** 2.2 for channel in color)
+    luma = sum(channel * weight for channel, weight in zip(linear, weights))
+    if luma < 0.006:
+        shadow_luma = luma + 0.03 + 0.60 * contrast
+    elif luma > 0.93:
+        shadow_luma = luma - 0.10 - 0.90 * contrast
+    else:
+        shadow_luma = luma * (0.45 - 0.35 * contrast) * (0.5 - 0.3 * luma)
+    shadow_luma = min(1.0, max(0.0, shadow_luma))
+
+    if max(linear) == min(linear):
+        return (shadow_luma ** (1 / 2.2),) * 3
+    hue, _, _ = colorsys.rgb_to_hsv(*linear)
+    unit_hue = colorsys.hsv_to_rgb(hue, 1, 1)
+    hue_luma = sum(channel * weight for channel, weight in zip(unit_hue, weights))
+    old_range = min(luma / hue_luma, (1 - luma) / (1 - hue_luma))
+    new_range = min(shadow_luma / hue_luma, (1 - shadow_luma) / (1 - hue_luma))
+    chroma = (max(linear) - min(linear)) * new_range / old_range
+    return tuple(
+        min(1.0, max(0.0, shadow_luma + chroma * (channel - hue_luma))) ** (1 / 2.2)
+        for channel in unit_hue
+    )
+
+
 def mix(color, mix_color, amount):
     r = color[0] * amount + mix_color[0] * (1 - amount)
     g = color[1] * amount + mix_color[1] * (1 - amount)
@@ -724,15 +752,20 @@ assets_path = args.assets_dir
 make_sure_path_exists(assets_path)
 
 _colors = ReadKdeGlobals(args.basecolorscheme).read_globals(args.colorscheme)
+config = ConfigParser(interpolation=None, strict=False)
+config.read([args.basecolorscheme, args.colorscheme], encoding='utf-8')
+contrast = max(-1, min(1, config.getfloat('KDE', 'contrast', fallback=7) / 10))
 
 border_color = Color(_colors, 'WindowBackgroundNormal',
                      'WindowForegroundNormal', 0.75)
 window_bg = Color(_colors, 'WindowBackgroundNormal')
 window_fg = Color(_colors, 'WindowForegroundNormal')
+tab_shadow = window_shadow(window_bg.rgb, contrast)
 check_color = Color(_colors, 'WindowBackgroundNormal',
                     'WindowForegroundNormal', 0.5)
 button_bg = Color(_colors, 'ButtonBackgroundNormal')
 button_fg = Color(_colors, 'ButtonForegroundNormal')
+button_pressed = Color(_colors, 'ButtonBackgroundNormal', 'ButtonForegroundNormal', 0.8)
 button_hover = Color(_colors, 'ButtonDecorationHover')
 button_active = Color(_colors, 'ButtonDecorationFocus')
 selection_bg = Color(_colors, 'SelectionBackgroundNormal')
@@ -764,7 +797,7 @@ check_items(check_color.inactive_insensitive, window_bg.rgb,
 buttons(window_bg.rgb, border_color.rgb, button_bg.gradient(), '')
 buttons(window_bg.rgb, button_hover.rgb, button_bg.gradient(), '-hover')
 buttons(window_bg.rgb, button_hover.rgb,
-        button_hover.gradient('active'), '-active')
+        button_pressed.gradient(), '-active')
 buttons(window_bg.rgb, border_color.rgb,
         button_bg.gradient(alpha=button_bg.insensitive_alpha), '-insensitive',
         border_color.insensitive_alpha)
@@ -772,7 +805,7 @@ buttons(window_bg.rgb, border_color.rgb,
 togglebuttons(window_bg.rgb, border_color.rgb, button_bg.gradient(), '')
 togglebuttons(window_bg.rgb, button_hover.rgb, button_bg.gradient(), '-hover')
 togglebuttons(window_bg.rgb, button_hover.rgb,
-              button_hover.gradient('active'), '-active')
+              button_pressed.gradient(), '-active')
 togglebuttons(window_bg.rgb, border_color.rgb,
               button_bg.gradient(alpha=button_bg.insensitive_alpha),
               '-insensitive', border_color.insensitive_alpha)
@@ -786,7 +819,7 @@ scale_slider(window_bg.rgb, border_color.rgb,
 scale_trough(window_fg.rgb)
 
 tabs(border_color.rgb, window_bg.rgb, '-active', selection_bg.rgb)
-tabs(window_fg.rgb, window_bg.rgb, '-inactive')
+tabs(tab_shadow, window_bg.rgb, '-inactive')
 
 arrows(button_fg.rgb, '')
 arrows(button_hover.rgb, '-hover')
@@ -862,6 +895,8 @@ gtk2.write(
 gtk2.close()
 
 gtk3 = open(os.path.join(args.gtk3_scss_dir, '_global.scss'), 'w')
+gtk3.write('$WindowShadow: rgb({0}, {1}, {2});\n'.format(
+    *(round(channel * 255) for channel in tab_shadow)))
 for key in sorted(_colors):
     if key == 'DisabledColor' or key == 'InactiveColor':
         gtk3.write('${0}:rgb({1});\n'.format(key, _colors[key]))

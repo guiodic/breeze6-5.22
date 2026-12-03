@@ -195,13 +195,20 @@ $_dot_color: gtk("@theme_button_decoration_focus");
   &:focus:not(.flat):not(:disabled) {
     @include accent-icon-colors;
   }
-  &:active,
-  &:checked,
-  &:focus {
+  &:focus:not(:active):not(:checked) {
     @include button(active);
     transition-duration: 50ms;
     &:hover {
       @include button(active-hover);
+    }
+  }
+  &:active,
+  &:checked {
+    @include classic-pressed-button;
+    transition-duration: 50ms;
+
+    &:hover:not(:disabled) {
+      border-color: gtk("@theme_button_decoration_hover");
     }
   }
   &:backdrop {
@@ -210,18 +217,22 @@ $_dot_color: gtk("@theme_button_decoration_focus");
     &:hover {
       @include button(backdrop-hover);
     }
-    &:active,
-    &:checked,
-    &:focus {
+    &:focus:not(:active):not(:checked) {
       @include button(backdrop-active);
+    }
+    &:active,
+    &:checked {
+      @include classic-pressed-button(gtk("@theme_button_background_backdrop"), gtk("@theme_button_foreground_backdrop"));
     }
     &:disabled {
       @include button(backdrop-insensitive);
     }
-    &:disabled:active,
-    &:disabled:checked,
-    &:disabled:focus {
+    &:disabled:focus:not(:active):not(:checked) {
       @include button(backdrop-insensitive-active);
+    }
+    &:disabled:active,
+    &:disabled:checked {
+      @include classic-pressed-button(gtk("@theme_button_background_backdrop_insensitive"), gtk("@theme_button_foreground_backdrop_insensitive"));
     }
   }
   @at-root %button_basic_flat:backdrop, &.flat:backdrop {
@@ -239,10 +250,12 @@ $_dot_color: gtk("@theme_button_decoration_focus");
   }
   &:disabled {
     @include button(insensitive);
-    &:active,
-    &:checked,
-    &:focus {
+    &:focus:not(:active):not(:checked) {
       @include button(insensitive-active);
+    }
+    &:active,
+    &:checked {
+      @include classic-pressed-button(gtk("@theme_button_background_insensitive"), gtk("@theme_button_foreground_insensitive"));
     }
   }
   separator {
