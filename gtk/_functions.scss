@@ -15,6 +15,14 @@
   }
 }
 
+@mixin classic-pressed-button($background: gtk("@theme_button_background_normal"), $foreground: gtk("@theme_button_foreground_normal")) {
+  $pressed: gtkmix($background, $foreground, 0.2);
+  color: $foreground;
+  background-color: $pressed;
+  background-image: linear-gradient(to bottom, shade($pressed, 1.01), shade($pressed, 0.970874));
+  box-shadow: none;
+}
+
 // alpha function
 @function gtkalpha($c, $a) {
   @return unquote("alpha(#{$c},#{$a})");
