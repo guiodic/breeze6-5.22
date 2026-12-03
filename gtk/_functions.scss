@@ -21,6 +21,11 @@
   background-color: $pressed;
   background-image: linear-gradient(to bottom, shade($pressed, 1.01), shade($pressed, 0.970874));
   box-shadow: none;
+
+  &.flat {
+    background-color: $pressed;
+    background-image: none;
+  }
 }
 
 // alpha function
