@@ -64,22 +64,22 @@ scale {
     margin: 9px;
     border: 0px solid;
     border-radius: $r;
-    background-color: $trough_color;
+    background-color: $scale_trough_color;
     box-shadow: none;
 
     &:disabled,
     &.vertical:disabled {
-      border-color: $trough_color_insensitive;
-      background-color: $trough_color_insensitive;
+      border-color: $scale_trough_color_insensitive;
+      background-color: $scale_trough_color_insensitive;
       box-shadow: none;
       &:backdrop {
-        background-color: $trough_color_backdrop_insensitive;
-        border-color: $trough_color_backdrop_insensitive;
+        background-color: $scale_trough_color_backdrop_insensitive;
+        border-color: $scale_trough_color_backdrop_insensitive;
       }
     }
     &:backdrop {
-      background-color: $trough_color_backdrop;
-      border-color: $trough_color_backdrop;
+      background-color: $scale_trough_color_backdrop;
+      border-color: $scale_trough_color_backdrop;
     }
   }
   highlight {
