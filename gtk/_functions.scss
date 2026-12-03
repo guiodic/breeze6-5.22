@@ -157,6 +157,12 @@ $arrow_left: 'go-previous-symbolic';
 $arrow_right: 'go-next-symbolic';
 $arrow_up: 'go-up-symbolic';
 
+// Match the Qt Widgets slider groove at 20% foreground opacity.
+$scale_trough_color: gtkalpha(gtk("@theme_fg_color"), 0.2);
+$scale_trough_color_backdrop: gtkalpha(gtk("@theme_unfocused_fg_color"), 0.2);
+$scale_trough_color_insensitive: gtkalpha(gtk("@insensitive_fg_color"), 0.2);
+$scale_trough_color_backdrop_insensitive: gtkalpha(gtk("@insensitive_unfocused_fg_color"), 0.2);
+
 $trough_color: gtkmix(gtk("@theme_bg_color"), gtk("@theme_fg_color"), 0.7);
 $trough_color_backdrop: gtkmix(
   gtk("@theme_unfocused_bg_color"),

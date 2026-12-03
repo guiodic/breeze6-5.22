@@ -431,11 +431,11 @@ def scale_slider(color1, color2, color3, state, alpha=1.0):
 
 def scale_trough(color):
     trough_h = Assets(20, 20)
-    trough_h.rounded_rectancle(color, 20, 6, 0, 7, 3)
+    trough_h.rounded_rectancle(color, 20, 6, 0, 7, 3, alpha=0.2)
     trough_h.save('scale-trough-horizontal.png')
 
     trough_h = Assets(20, 20)
-    trough_h.rounded_rectancle(color, 6, 20, 7, 0, 3)
+    trough_h.rounded_rectancle(color, 6, 20, 7, 0, 3, alpha=0.2)
     trough_h.save('scale-trough-vertical.png')
 
 
@@ -774,7 +774,7 @@ scale_slider(window_bg.rgb, button_active.rgb, button_bg.gradient(), '-active')
 scale_slider(window_bg.rgb, border_color.rgb,
              button_bg.gradient(alpha=button_bg.insensitive_alpha),
              '-insensitive', border_color.insensitive_alpha)
-scale_trough(border_color.rgb)
+scale_trough(window_fg.rgb)
 
 tabs(border_color.rgb, window_bg.rgb, '-active')
 tabs(window_fg.rgb, window_bg.rgb, '-inactive')
