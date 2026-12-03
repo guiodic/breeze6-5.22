@@ -20,41 +20,68 @@ checkbutton.text-button, radiobutton.text-button {
 
 check, radio {
   margin: 0 4px;
+  min-height: 14px;
+  min-width: 14px;
+
+  // Draw the 16px Breeze indicator directly from the theme colors.
+  color: gtk("@borders");
+  border: 1px solid currentColor;
+  background-color: gtk("@theme_button_background_normal");
+  background-image: none;
+  background-position: center;
+  background-repeat: no-repeat;
+  box-shadow: 1px 1px rgba(35, 38, 41, 0.2);
+  animation: none;
+  -gtk-icon-source: none;
+  -gtk-icon-shadow: none;
 
   &:only-child { margin: 0; }
 
-  min-height: 18px;
-  min-width: 18px;
-  //border: none;
-  animation: none;
-  background-color: transparent;
-  -gtk-icon-palette: error gtk("@theme_button_decoration_focus"), success gtk("@borders"), warning gtk("@theme_button_background_normal");
-  -gtk-icon-shadow: 1px 1px rgba(35,38,41,0.2);
-
-  &:hover {
-    -gtk-icon-palette: error gtk("@theme_button_decoration_focus"), success gtk("@theme_button_decoration_focus"), warning gtk("@theme_button_background_normal");
+  &:hover,
+  &:checked,
+  &:indeterminate {
+    color: gtk("@theme_selected_bg_color");
   }
+
   &:disabled {
-    -gtk-icon-palette: error gtk("@theme_button_decoration_focus_insensitive"), success gtk("@insensitive_borders"), warning gtk("@theme_button_background_insensitive");
+    color: gtk("@insensitive_borders");
+    background-color: gtk("@theme_button_background_insensitive");
+
+    &:checked,
+    &:indeterminate {
+      color: gtk("@insensitive_selected_bg_color_breeze");
+    }
   }
 
   menu menuitem & {
-    margin: 0; // this is a workaround for a menu check/radio size allocation issue
-    min-height: 18px;
-    min-width: 18px;
-    background-color: transparent;
+    margin: 0;
     box-shadow: none;
-    -gtk-icon-shadow: none;
-    animation: none;
   }
 }
-@each $type in ('check', 'radio') {
-  #{$type} {
-    -gtk-icon-source: -gtk-recolor(url("../assets/breeze-#{$type}-unchecked-symbolic.svg"));
-    @each $state in ('checked', 'indeterminate') {
-      &:#{$state} {
-        -gtk-icon-source: -gtk-recolor(url("../assets/breeze-#{$type}-#{$state}-symbolic.svg"));
-      }
-    }
+
+check {
+  border-radius: 2.5px;
+
+  &:checked,
+  &:indeterminate {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-size: 10px 10px;
+  }
+
+  &:indeterminate {
+    background-size: 10px 2px;
+  }
+}
+
+radio {
+  border-radius: 50%;
+
+  &:checked,
+  &:indeterminate {
+    background-image: radial-gradient(circle, currentColor 4.5px, transparent 5.5px);
+  }
+
+  &:indeterminate {
+    background-image: radial-gradient(circle, transparent 2.5px, currentColor 3.5px, currentColor 4.5px, transparent 5.5px);
   }
 }

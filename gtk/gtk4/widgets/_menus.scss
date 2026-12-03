@@ -328,68 +328,6 @@ popover.menu.background {
     border-radius: $r * 2;
     box-shadow: 0 0 8px rgba(0, 0, 0, 0.25), 0 1px 4px rgba(0, 0, 0, 0.15);
   }
-
-  modelbutton,
-  checkbutton,
-  radiobutton {
-    check,
-    radio {
-      min-width: 14px;
-      min-height: 14px;
-      // Match the GTK 3 Breeze assets with a 16px outline and a 10px mark.
-      color: gtk("@borders");
-      border: 1px solid currentColor;
-      background-color: gtk("@theme_button_background_normal");
-      background-image: none;
-      background-position: center;
-      background-repeat: no-repeat;
-      box-shadow: 1px 1px rgba(35, 38, 41, 0.2);
-      -gtk-icon-shadow: none;
-      -gtk-icon-source: none;
-
-      &:checked,
-      &:indeterminate {
-        color: gtk("@theme_button_decoration_focus");
-      }
-
-      &:disabled {
-        color: gtk("@insensitive_borders");
-        background-color: gtk("@theme_button_background_insensitive");
-
-        &:checked,
-        &:indeterminate {
-          color: gtk("@theme_button_decoration_focus_insensitive");
-        }
-      }
-    }
-
-    check {
-      border-radius: 2.5px;
-
-      &:checked,
-      &:indeterminate {
-        background-image: linear-gradient(currentColor, currentColor);
-        background-size: 10px 10px;
-      }
-
-      &:indeterminate {
-        background-size: 10px 2px;
-      }
-    }
-
-    radio {
-      border-radius: 50%;
-
-      &:checked,
-      &:indeterminate {
-        background-image: radial-gradient(circle, currentColor 4.5px, transparent 5.5px);
-      }
-
-      &:indeterminate {
-        background-image: radial-gradient(circle, transparent 2.5px, currentColor 3.5px, currentColor 4.5px, transparent 5.5px);
-      }
-    }
-  }
 }
 
 GtkVolumeButton.button {
