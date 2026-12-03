@@ -324,9 +324,16 @@ popover.menu.background {
 
   > contents {
     margin: 0;
-    padding: 6px;
+    padding: 6px 0;
     border-radius: $r * 2;
     box-shadow: 0 0 8px rgba(0, 0, 0, 0.25), 0 1px 4px rgba(0, 0, 0, 0.15);
+  }
+
+  modelbutton.flat,
+  .menuitem.button.flat,
+  checkbutton,
+  radiobutton {
+    border-radius: 0;
   }
 
   modelbutton,
