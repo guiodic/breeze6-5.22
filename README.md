@@ -101,6 +101,8 @@ the root of this repository. The `breeze6-5.22-git` package builds both Qt
 styles and the KWin decoration and installs the Plasma and GTK styles.
 Makepkg checks out the default Git branch. Run `makepkg -srci` again to update. 
 
+An [AUR package](https://aur.archlinux.org/packages/breeze6-5.22-git) is available.
+
 ## Build manually
 
 A full build requires Qt 5.15, Qt 6.11 or later, KDE Frameworks 5.102 and 6.30
