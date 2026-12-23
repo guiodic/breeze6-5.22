@@ -9,6 +9,7 @@ Desktop.ComboBox {
     delegate: MenuItem {
         required property var model
         required property int index
+        width: ListView.view ? ListView.view.width : implicitWidth
         text: model[control.textRole]
         highlighted: control.highlightedIndex === index
     }
